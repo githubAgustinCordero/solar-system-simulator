@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador del Sistema Solar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Simulador del Sistema Solar</h1>
+            <p>Visualización en tiempo real de órbitas y asteroides</p>
+        </header>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="asteroidSlider">Cantidad de Asteroides:</label>
+                <input type="range" id="asteroidSlider" min="0" max="500" value="50" step="10">
+                <span id="asteroidCount">50</span>
+            </div>
+
+            <div class="control-group">
+                <label for="speedSlider">Velocidad de Simulación:</label>
+                <input type="range" id="speedSlider" min="0.1" max="5" value="1" step="0.1">
+                <span id="speedValue">1x</span>
+            </div>
+
+            <div class="control-group">
+                <label for="zoomSlider">Zoom:</label>
+                <input type="range" id="zoomSlider" min="0.1" max="2" value="0.3" step="0.1">
+                <span id="zoomValue">30%</span>
+            </div>
+
+            <div class="button-group">
+                <button id="togglePauseBtn" class="btn btn-primary">⏸ Pausar</button>
+                <button id="resetBtn" class="btn btn-secondary">🔄 Reiniciar</button>
+                <button id="toggleLabelsBtn" class="btn btn-secondary">🏷 Etiquetas</button>
+                <button id="toggleOrbitsBtn" class="btn btn-secondary">🔵 Órbitas</button>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Día Simulado:</strong> <span id="dayCounter">0</span></p>
+                <p><strong>Objetos Visibles:</strong> <span id="objectCount">0</span></p>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="solarSystemCanvas"></canvas>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #FDB813;"></span>
+                <span>Sol</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #8C7853;"></span>
+                <span>Mercurio</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #FFC649;"></span>
+                <span>Venus</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #4169E1;"></span>
+                <span>Tierra</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #CD5C5C;"></span>
+                <span>Marte</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #DAA520;"></span>
+                <span>Júpiter</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #DEB887;"></span>
+                <span>Saturno</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #4FD0E7;"></span>
+                <span>Urano</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #4166F5;"></span>
+                <span>Neptuno</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #888888;"></span>
+                <span>Asteroides</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="solar-system.js"></script>
+</body>
+</html>
